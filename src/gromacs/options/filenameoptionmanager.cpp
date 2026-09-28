@@ -189,7 +189,11 @@ std::string FileNameOptionManager::completeFileName(const std::string& value, co
                         // require a more elaborate abstraction around
                         // the concept of a filename returned by
                         // FileNameOptionManager.
+                        // The loop prevents the compiler from eliding
+                        // the copy of this named return value, but that's OK.
+                        CLANG_DIAGNOSTIC_IGNORE_WNRVO
                         return newValue;
+                        CLANG_DIAGNOSTIC_RESET_WNRVO;
                     }
                     else
                     {
@@ -208,7 +212,12 @@ std::string FileNameOptionManager::completeFileName(const std::string& value, co
             std::string processedValue = findExistingExtension(value, option, impl_->redirector_);
             if (!processedValue.empty())
             {
+                // The structure of this function makes it hard for the
+                // compiler to elide the copy of a named return value,
+                // but that's OK.
+                CLANG_DIAGNOSTIC_IGNORE_WNRVO
                 return processedValue;
+                CLANG_DIAGNOSTIC_RESET_WNRVO;
             }
             if (bAllowMissing)
             { // NOLINT(bugprone-branch-clone)
@@ -273,7 +282,12 @@ std::string FileNameOptionManager::completeDefaultFileName(const std::string&   
         std::string completedName = findExistingExtension(realPrefix, option, impl_->redirector_);
         if (!completedName.empty())
         {
+            // The structure of this function makes it hard for the
+            // compiler to elide the copy of a named return value,
+            // but that's OK.
+            CLANG_DIAGNOSTIC_IGNORE_WNRVO
             return completedName;
+            CLANG_DIAGNOSTIC_RESET_WNRVO;
         }
         if (option.allowMissing())
         { // NOLINT(bugprone-branch-clone)
