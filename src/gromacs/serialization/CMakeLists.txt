@@ -46,7 +46,6 @@ target_include_directories(serialization INTERFACE
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(serialization PUBLIC
 target_link_libraries(serialization INTERFACE
-                      legacy_api
                       math
                       utility
                       )

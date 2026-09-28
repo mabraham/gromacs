@@ -121,19 +121,13 @@ list(TRANSFORM GMXANA_SOURCES PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/")
 set(LIBGROMACS_SOURCES ${LIBGROMACS_SOURCES} ${GMXANA_SOURCES} PARENT_SCOPE)
 
 # Source files have the following private module dependencies.
-target_link_libraries(gmxana PRIVATE
-        )
 
 # Public interface for modules, including dependencies and interfaces
 #target_include_directories(gmxana PUBLIC
 #        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(gmxana PUBLIC
-target_link_libraries(gmxana INTERFACE
-        legacy_api
-        )
 
 # TODO: when gmxana is an OBJECT target
-#target_link_libraries(gmxana PUBLIC legacy_api)
 #target_link_libraries(gmxana PRIVATE common)
 
 if(BUILD_TESTING)

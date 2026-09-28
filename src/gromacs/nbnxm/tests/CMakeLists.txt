@@ -45,6 +45,8 @@ gmx_add_unit_test(NbnxmTests nbnxm-test
         testsystem.cpp
         )
 target_link_libraries(nbnxm-test PRIVATE nbnxm pbcutil simd timing)
+target_link_libraries(nbnxm-test PRIVATE options)
+
 
 gmx_add_unit_test(NbnxmGpuTests nbnxm-gpu-test
     HARDWARE_DETECTION

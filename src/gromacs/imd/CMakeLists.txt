@@ -50,12 +50,8 @@ target_link_libraries(imd PRIVATE
 #target_include_directories(imd PUBLIC
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(imd PUBLIC
-target_link_libraries(imd INTERFACE
-                      legacy_api
-                      )
 
 # TODO: when imd is an OBJECT target
-#target_link_libraries(imd PUBLIC legacy_api)
 #target_link_libraries(imd PRIVATE common)
 
 # Source files have the following private module dependencies.

@@ -56,7 +56,6 @@ target_link_libraries(gmxlib PRIVATE
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(gmxlib PUBLIC
 target_link_libraries(gmxlib INTERFACE
-                      legacy_api
                       mdlib
                       pbcutil
                       utility

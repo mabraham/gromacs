@@ -44,12 +44,8 @@ set(LIBGROMACS_SOURCES
 #target_include_directories(statistics PUBLIC
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(statistics PUBLIC
-target_link_libraries(statistics INTERFACE
-                      legacy_api
-                      )
 
 # TODO: when statistics is an OBJECT target
-#target_link_libraries(statistics PUBLIC legacy_api)
 #target_link_libraries(statistics PRIVATE common)
 
 # Source files have the following private module dependencies.

@@ -90,12 +90,8 @@ target_link_libraries(listed_forces PRIVATE
 #target_include_directories(listed_forces PUBLIC
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(listed_forces PUBLIC
-target_link_libraries(listed_forces INTERFACE
-                      legacy_api
-                      )
 
 # TODO: when listed_forces is an OBJECT target
-#target_link_libraries(listed_forces PUBLIC legacy_api)
 #target_link_libraries(listed_forces PRIVATE common)
 
 # Source files have the following private module dependencies.

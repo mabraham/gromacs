@@ -64,11 +64,11 @@ target_link_libraries(analysisdata PRIVATE
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(analysisdata PUBLIC
 target_link_libraries(analysisdata INTERFACE
-                      legacy_api
+                      options
+                      utility
                       )
 
 # TODO: when analysisdata is an OBJECT target
-#target_link_libraries(analysisdata PUBLIC legacy_api)
 #target_link_libraries(analysisdata PRIVATE common)
 
 # Source files have the following private module dependencies.

@@ -63,12 +63,8 @@ target_link_libraries(mdrunutility PRIVATE
 #target_include_directories(mdrunutility PUBLIC
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(mdrunutility PUBLIC
-target_link_libraries(mdrunutility INTERFACE
-                      legacy_api
-                      )
 
 # TODO: when mdrunutility is an OBJECT target
-#target_link_libraries(mdrunutility PUBLIC legacy_api)
 #target_link_libraries(mdrunutility PRIVATE common)
 
 # Source files have the following private module dependencies.

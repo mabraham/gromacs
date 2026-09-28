@@ -179,9 +179,8 @@ Modules under :file:`src/gromacs/` are not part of the public installed interfac
 However, some of the headers that were traditionally installed live in the
 :file:`include/` directory of their owning module under :file:`src/gromacs/`
 pending specification of an updated public API, and are installed through
-CMake target file sets. In the build tree they are grouped into the
-``legacy_api`` CMake target, and are available through the IMPORTED
-``Gromacs::libgromacs`` target for an installation configured with ``GMX_INSTALL_LEGACY_API=ON``.
+CMake target file sets owned by their module. They are available through the
+IMPORTED ``Gromacs::libgromacs`` target for an installation configured with ``GMX_INSTALL_LEGACY_API=ON``.
 They are installed into a corresponding hierarchy under
 :file:`include/gromacs/` in the installation directory.
 

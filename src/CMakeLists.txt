@@ -129,3 +129,12 @@ configure_file(buildinfo.h.cmakein include/buildinfo.h ESCAPE_QUOTES)
 # when gpu_utils becomes an object library.
 configure_file(gromacs/gpu_utils/gpuinfo.h.cmakein include/gpuinfo.h ESCAPE_QUOTES)
 configure_file(contributors.h.cmakein include/contributors.h)
+
+# The version header of the legacy installed API (installed when
+# GMX_INSTALL_LEGACY_API=ON).
+configure_file(version.h.cmakein include/gromacs/version.h)
+
+if(GMX_INSTALL_LEGACY_API)
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/include/gromacs/version.h
+            DESTINATION include/gromacs)
+endif()

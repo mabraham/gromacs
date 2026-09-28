@@ -47,3 +47,5 @@ target_link_libraries(
     testutils
     utility
 )
+target_link_libraries(applied_forces-test PRIVATE options)
+

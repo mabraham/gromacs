@@ -59,6 +59,8 @@ target_link_libraries(pulling PRIVATE
         topology
         utility
 )
+target_link_libraries(pulling PRIVATE fileio mdtypes pbcutil)
+
 
 # pulling needs muparser defines
 if (HAVE_MUPARSER)
@@ -69,9 +71,6 @@ endif()
 target_include_directories(pulling PUBLIC
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(pulling PUBLIC
-target_link_libraries(pulling INTERFACE
-                      legacy_api
-                      )
 
 if (GMX_OPENMP)
     target_link_libraries(pulling PRIVATE OpenMP::OpenMP_CXX)

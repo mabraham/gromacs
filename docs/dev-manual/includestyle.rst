@@ -46,8 +46,9 @@ command. Many modules provide their own CMake target. Additionally, note
 
 * The ``common`` CMake target provides access to :file:`gmxpre.h`, :file:`config.h`,
   :file:`gmxpre-config.h`, :file:`buildinfo.h`, and :file:`contributors.h`
-* ``legacy_api`` provides access to those of the old :file:`gromacs/modulename` headers
-  that are installed with the package; they live in :file:`src/gromacs/modulename/include`
+* The old :file:`gromacs/modulename` headers that are installed with the package
+  live in :file:`src/gromacs/modulename/include`, and are provided to build
+  targets through the CMake target of the module that owns them
 * ``legacy_modules`` adds :file:`src/` to the include path, exposing all headers in
   :file:`gromacs/` and :file:`gromacs/*/` for ``#include`` lines that would appear
   to comply with the guidelines above, but which may not be intended for "public" use.

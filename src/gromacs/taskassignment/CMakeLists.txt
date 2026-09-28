@@ -60,7 +60,6 @@ target_link_libraries(taskassignment PRIVATE common)
 target_include_directories(taskassignment PUBLIC
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 target_link_libraries(taskassignment PRIVATE
-                      legacy_api
                       legacy_modules
                       hardware
                       math

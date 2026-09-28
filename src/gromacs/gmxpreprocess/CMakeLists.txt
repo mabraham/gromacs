@@ -98,12 +98,10 @@ target_link_libraries(gmxpreprocess PRIVATE
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(gmxpreprocess PUBLIC
 target_link_libraries(gmxpreprocess INTERFACE
-                      legacy_api
                       mdtypes
                       )
 
 # TODO: when is an OBJECT target
-#target_link_libraries(gmxpreprocess PUBLIC legacy_api)
 #target_link_libraries(gmxpreprocess PRIVATE common)
 
 # Source files have the following private module dependencies.

@@ -122,9 +122,9 @@ target_link_libraries(nblib PRIVATE
                       topology
                       utility)
 
-# There are transitive interface dependencies on the legacy GROMACS headers.
-# TODO(#3288): Explicitly link specific modules for public API dependencies as legacy_api is removed.
-target_link_libraries(nblib PUBLIC legacy_api)
+# Transitive interface dependencies on the legacy GROMACS headers provided by
+# the modules that own their installed public headers.
+target_link_libraries(nblib PUBLIC fileio math mdtypes options pbcutil topology trajectory utility)
 # TODO: Explicitly link specific modules.
 target_link_libraries(nblib PRIVATE legacy_modules)
 if (GMX_OPENMP)

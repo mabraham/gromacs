@@ -55,8 +55,6 @@ set(TOPOLOGY_SOURCES
 set(LIBGROMACS_SOURCES ${LIBGROMACS_SOURCES} ${TOPOLOGY_SOURCES} PARENT_SCOPE)
 
 # Source files have the following private module dependencies.
-target_link_libraries(topology PRIVATE
-        )
 
 # Public interface for modules, including dependencies and interfaces
 #target_include_directories(topology PUBLIC
@@ -64,11 +62,11 @@ target_include_directories(topology INTERFACE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(topology PUBLIC
 target_link_libraries(topology INTERFACE
-        legacy_api
+        math
+        utility
         )
 
 # TODO: when topology is an OBJECT target
-#target_link_libraries(topology PUBLIC legacy_api)
 #target_link_libraries(topology PRIVATE common)
 
 # Headers that are installed as part of the legacy API. The module owns its

@@ -102,7 +102,6 @@ set(LIBGROMACS_SOURCES ${LIBGROMACS_SOURCES} ${DOMDEC_SOURCES} ${DOMDEC_GPU_SOUR
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(domdec PUBLIC
 target_link_libraries(domdec INTERFACE
-                      legacy_api
                       gpu_utils
                       mdlib
                       timing
@@ -111,7 +110,6 @@ target_link_libraries(domdec INTERFACE
                       )
 
 # TODO: when domdec is an OBJECT target
-#target_link_libraries(domdec PUBLIC legacy_api)
 #target_link_libraries(domdec PRIVATE common)
 
 # Source files have the following private module dependencies.
@@ -126,7 +124,6 @@ if(GMX_NVSHMEM AND GMX_GPU_CUDA)
         STATIC
         SOURCES gpuhaloexchange_impl_gpu.cu
         PRIVATE_TARGET_DEPENDENCIES
-            legacy_api
             gpu_utils
             mdlib
             timing

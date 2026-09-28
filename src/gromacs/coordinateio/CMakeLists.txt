@@ -59,12 +59,8 @@ set(LIBGROMACS_SOURCES ${LIBGROMACS_SOURCES} ${COORDINATEIO_SOURCES} PARENT_SCOP
 #target_include_directories(coordinateio PUBLIC\
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(coordinateio PUBLIC
-target_link_libraries(coordinateio INTERFACE
-                      legacy_api
-                      )
 
 # TODO: when coordinateio is an OBJECT target
-#target_link_libraries(coordinateio PUBLIC legacy_api)
 #target_link_libraries(coordinateio PRIVATE common)
 
 # Source files have the following private module dependencies.

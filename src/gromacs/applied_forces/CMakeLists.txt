@@ -46,12 +46,8 @@ target_link_libraries(applied_forces PRIVATE
 #target_include_directories(applied_forces PUBLIC
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(applied_forces PUBLIC
-target_link_libraries(applied_forces INTERFACE
-                      legacy_api
-                      )
 
 # TODO: when fileio is an OBJECT target
-#target_link_libraries(applied_forces PUBLIC legacy_api)
 #target_link_libraries(applied_forces PRIVATE common)
 
 # Source files have the following private module dependencies.

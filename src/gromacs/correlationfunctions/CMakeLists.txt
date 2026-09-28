@@ -60,12 +60,10 @@ target_link_libraries(correlationfunctions PRIVATE
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(correlationfunctions PUBLIC
 target_link_libraries(correlationfunctions INTERFACE
-                      legacy_api
                       fft
                       )
 
 # TODO: when fileio is an OBJECT target
-#target_link_libraries(correlationfunctions PUBLIC legacy_api)
 #target_link_libraries(correlationfunctions PRIVATE common)
 
 # Source files have the following private module dependencies.

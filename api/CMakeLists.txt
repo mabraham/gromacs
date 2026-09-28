@@ -39,9 +39,6 @@ if (BUILD_TESTING)
     include(${TESTUTILS_DIR}/TestMacros.cmake)
 endif()
 
-# The legacy public API headers may still be installed,
-# but may be removed or changed without warning.
-add_subdirectory(legacy)
 
 if (GMXAPI)
     # Activate targets for gmxapi components and docs.

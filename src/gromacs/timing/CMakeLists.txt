@@ -52,9 +52,6 @@ set(LIBGROMACS_SOURCES ${LIBGROMACS_SOURCES} ${TIMING_SOURCES} PARENT_SCOPE)
 target_include_directories(timing INTERFACE
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(timing PUBLIC
-target_link_libraries(timing INTERFACE
-                      legacy_api
-                      )
 
 # Tracing support for NVTX / ROCTX / ITT (with some basic includ/lib detection support,
 # sufficient for most use-cases and this is a dev-feature anyway).
@@ -100,7 +97,6 @@ if(GMX_USE_ITT)
 endif()
 
 # TODO: when timing is an OBJECT target
-#target_link_libraries(timing PUBLIC legacy_api)
 #target_link_libraries(timing PRIVATE common)
 
 # Source files have the following private module dependencies.

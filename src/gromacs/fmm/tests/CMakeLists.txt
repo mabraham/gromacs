@@ -46,3 +46,5 @@ gmx_add_unit_test(FmmInterfaceUnitTests fmm-interface-tests
 # according to ASAN, so until we change gmx_add_unit_test, we don't
 # link the fmm module directly here.
 # target_link_libraries(fmm-interface-tests PRIVATE fmm)
+target_link_libraries(fmm-interface-tests PRIVATE options)
+

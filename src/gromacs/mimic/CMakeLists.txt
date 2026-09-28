@@ -57,12 +57,8 @@ set(LIBGROMACS_SOURCES ${LIBGROMACS_SOURCES} ${MIMIC_SOURCES} PARENT_SCOPE)
 #target_include_directories(mimic PUBLIC
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(mimic PUBLIC
-target_link_libraries(mimic INTERFACE
-                      legacy_api
-)
 
 # TODO: when mimic is an OBJECT target
-#target_link_libraries(mimic PUBLIC legacy_api)
 #target_link_libraries(mimic PRIVATE common)
 
 # Source files have the following private module dependencies.

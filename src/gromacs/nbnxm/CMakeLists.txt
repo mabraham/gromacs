@@ -104,20 +104,16 @@ set(LIBGROMACS_SOURCES ${LIBGROMACS_SOURCES} ${NBNXM_SOURCES} PARENT_SCOPE)
 
 
 # Source files have the following private module dependencies.
-target_link_libraries(nbnxm PRIVATE
-        )
 
 # Public interface for modules, including dependencies and interfaces
 #target_include_directories(nbnxm PUBLIC
 #        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(nbnxm PUBLIC
 target_link_libraries(nbnxm INTERFACE
-        legacy_api
         gpu_utils
         )
 
 # TODO: when nbnxm is an OBJECT target
-#target_link_libraries(nbnxm PUBLIC legacy_api)
 #target_link_libraries(nbnxm PRIVATE common)
 
 

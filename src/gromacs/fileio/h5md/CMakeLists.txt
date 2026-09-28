@@ -70,12 +70,18 @@ endif()
 
 target_link_libraries(h5md PRIVATE
     common
-    legacy_api
     legacy_modules
     math
+    mdtypes
     topology
+    trajectory
     utility
 )
+# The selection headers are needed to compile the sources below. Linking the
+# selection target would create a cycle (options -> fileio -> h5md -> selection),
+# so the include path is provided directly; the symbols resolve in libgromacs.
+target_include_directories(h5md PRIVATE
+                           $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src/gromacs/selection/include>)
 
 if (BUILD_SHARED_LIBS)
     set_target_properties(h5md PROPERTIES POSITION_INDEPENDENT_CODE ON)

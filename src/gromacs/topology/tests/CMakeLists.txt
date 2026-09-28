@@ -46,3 +46,5 @@ target_link_libraries(topology-test PRIVATE
                       topology
                       serialization
                       )
+target_link_libraries(topology-test PRIVATE trajectoryanalysis)
+

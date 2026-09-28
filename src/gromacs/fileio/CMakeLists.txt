@@ -100,14 +100,15 @@ gmx_target_interface_warning_suppression(fileio "-Wno-cast-function-type-strict"
 #target_link_libraries(fileio PUBLIC
 target_link_libraries(fileio INTERFACE
                       h5md
-                      legacy_api
+                      pbcutil
+                      topology
+                      utility
                       math
                       # bundled RCSB mmCIF/PDBx parser+writer, used by cifio.cpp
                       mmcif
                       )
 
 # TODO: when fileio is an OBJECT target
-#target_link_libraries(fileio PUBLIC legacy_api)
 #target_link_libraries(fileio PRIVATE common)
 
 # Module dependencies

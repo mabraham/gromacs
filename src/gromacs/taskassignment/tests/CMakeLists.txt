@@ -36,5 +36,5 @@ gmx_add_unit_test(TaskAssignmentUnitTests taskassignment-test
         decidesimulationworkload.cpp
         usergpuids.cpp
         )
-# TODO: Remove `legacy_api` and `legacy_modules` once specific modules are explicitly linked.
-target_link_libraries(taskassignment-test PRIVATE taskassignment legacy_api legacy_modules)
+# TODO: Remove `legacy_modules` once specific modules are explicitly linked.
+target_link_libraries(taskassignment-test PRIVATE taskassignment mdlib mdtypes utility legacy_modules)

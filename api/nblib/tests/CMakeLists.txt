@@ -46,7 +46,14 @@ target_include_directories(nblib_test_infrastructure SYSTEM PRIVATE ${PROJECT_SO
 target_include_directories(nblib_test_infrastructure PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(nblib_test_infrastructure PUBLIC
     nblib
-    legacy_api
+    fileio
+    math
+    mdtypes
+    options
+    pbcutil
+    topology
+    trajectory
+    utility
     math
     pbcutil
     simd

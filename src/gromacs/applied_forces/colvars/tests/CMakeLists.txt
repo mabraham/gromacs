@@ -58,6 +58,8 @@ target_link_libraries(colvars_applied_forces-test PRIVATE
     topology
     mdlib
     mdtypes
+    options
+    selection
     )
 if (TARGET colvars_library)
     # Note that the design of Colvars requires that the GROMACS
@@ -73,3 +75,4 @@ if (TARGET colvars_library)
         $<TARGET_PROPERTY:colvars_library,COMPILE_DEFINITIONS>
         )
 endif()
+

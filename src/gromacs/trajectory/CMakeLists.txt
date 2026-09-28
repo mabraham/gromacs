@@ -51,11 +51,10 @@ set(LIBGROMACS_SOURCES ${LIBGROMACS_SOURCES} ${TRAJECTORY_SOURCES} PARENT_SCOPE)
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(trajectory PUBLIC
 target_link_libraries(trajectory INTERFACE
-                      legacy_api
+                      utility
                       )
 
 # TODO: when trajectory is an OBJECT target
-#target_link_libraries(trajectory PUBLIC legacy_api)
 #target_link_libraries(trajectory PRIVATE common)
 
 # Source files have the following private module dependencies.

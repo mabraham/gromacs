@@ -40,3 +40,5 @@ gmx_add_unit_test(DensityFittingAppliedForcesUnitTest density_fitting_applied_fo
         )
 # Todo: link density_fitting_applied_forces target when it exists
 target_link_libraries(density_fitting_applied_forces-test PRIVATE math)
+target_link_libraries(density_fitting_applied_forces-test PRIVATE options selection)
+
