@@ -31,47 +31,36 @@
 # To help us fund GROMACS development, we humbly ask that you cite
 # the research papers on the package. Check out https://www.gromacs.org.
 
-# Set up the module library
-add_library(options OBJECT
-    abstractoption.cpp
-    abstractsection.cpp
-    basicoptions.cpp
-    behaviorcollection.cpp
-    filenameoption.cpp
-    filenameoptionmanager.cpp
-    options.cpp
-    optionsassigner.cpp
-    optionsection.cpp
-    optionsvisitor.cpp
-    timeunitmanager.cpp
-    treesupport.cpp
-    )
+# Set up the module library. Its sources are compiled as part of libgromacs,
+# so the target only carries the interface (headers and dependencies); this
+# keeps test and tool targets that link options from embedding duplicate
+# objects (which triggers ASan ODR violations).
+add_library(options INTERFACE)
 
-gmx_target_compile_options(options)
-target_compile_definitions(options PRIVATE HAVE_CONFIG_H)
-
-# Source files have the following private module dependencies.
-target_link_libraries(options PRIVATE
-                fileio
-                legacy_modules
-                utility
-                )
+set(OPTIONS_SOURCES
+        ${CMAKE_CURRENT_SOURCE_DIR}/abstractoption.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/abstractsection.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/basicoptions.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/behaviorcollection.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/filenameoption.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/filenameoptionmanager.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/options.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/optionsassigner.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/optionsection.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/optionsvisitor.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/timeunitmanager.cpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/treesupport.cpp
+        )
+set(LIBGROMACS_SOURCES ${LIBGROMACS_SOURCES} ${OPTIONS_SOURCES} PARENT_SCOPE)
 
 # Public interface for modules, including dependencies and interfaces
-#target_include_directories(options PUBLIC
-#        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
+target_include_directories(options INTERFACE
+                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 
-target_link_libraries(options PRIVATE common)
-
-if (BUILD_SHARED_LIBS)
-    set_target_properties(options PROPERTIES POSITION_INDEPENDENT_CODE ON)
-endif()
-
-# Headers that are installed as part of the legacy API. The module owns its
-# part of the installed include tree and installs it through a target file set.
-target_include_directories(options
-    PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-    INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
+# Module dependencies of the installed headers.
+target_link_libraries(options INTERFACE
+                      fileio
+                      utility)
 
 target_sources(options
     INTERFACE
