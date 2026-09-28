@@ -41,5 +41,7 @@ gmx_add_unit_test(QMMMAppliedForcesUnitTest qmmm_applied_forces-test
         qmmm.cpp
         )
 target_link_libraries(qmmm_applied_forces-test PRIVATE math)
+target_link_libraries(qmmm_applied_forces-test PRIVATE options selection)
+
 
 target_link_libraries(qmmm_applied_forces-test PRIVATE topology)

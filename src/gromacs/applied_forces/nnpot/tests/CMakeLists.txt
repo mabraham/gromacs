@@ -48,7 +48,9 @@ target_link_libraries(
     ${exename} PRIVATE
         applied_forces
         math
+        options
         pbcutil
+        selection
         topology
         gpu_utils
         testutils

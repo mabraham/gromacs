@@ -300,10 +300,9 @@ else()
     # not expect null termination of C strings.
     gmx_target_warning_suppression(linearalgebra -Wno-stringop-truncation HAS_NO_STRINGOP_TRUNCATION)
 endif()
-target_link_libraries(linearalgebra PRIVATE legacy_api)
 target_link_libraries(linearalgebra PRIVATE common)
 # TODO: Remove `legacy_modules` once specific modules are explicitly linked.
-target_link_libraries(linearalgebra PRIVATE legacy_modules utility)
+target_link_libraries(linearalgebra PRIVATE legacy_modules math utility)
 
 
 if (BUILD_TESTING)

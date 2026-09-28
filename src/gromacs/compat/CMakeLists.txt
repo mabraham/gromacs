@@ -34,19 +34,13 @@
 add_library(compat INTERFACE)
 
 # Source files have the following private module dependencies.
-target_link_libraries(compat PRIVATE
-                      )
 
 # Public interface for modules, including dependencies and interfaces
 #target_include_directories(compat PUBLIC
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(compat PUBLIC
-target_link_libraries(compat INTERFACE
-                      legacy_api
-                      )
 
 # TODO: when compat is an OBJECT target
-#target_link_libraries(compat PUBLIC legacy_api)
 #target_link_libraries(compat PRIVATE common)
 
 # Source files have the following private module dependencies.

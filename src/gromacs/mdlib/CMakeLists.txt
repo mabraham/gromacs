@@ -205,7 +205,6 @@ target_link_libraries(mdlib PRIVATE
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(mdlib PUBLIC
 target_link_libraries(mdlib INTERFACE
-                      legacy_api
                       pbcutil
                       pulling
                       topology
@@ -213,7 +212,6 @@ target_link_libraries(mdlib INTERFACE
                       )
 
 # TODO: when mdlib is an OBJECT target
-#target_link_libraries(mdlib PUBLIC legacy_api)
 #target_link_libraries(mdlib PRIVATE common)
 
 # Source files have the following private module dependencies.

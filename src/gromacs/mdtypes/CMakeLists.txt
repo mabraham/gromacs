@@ -92,7 +92,7 @@ target_link_libraries(mdtypes PRIVATE
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(mdtypes PUBLIC
 target_link_libraries(mdtypes INTERFACE
-                      legacy_api
+                      utility
                       gpu_utils
                       math
                       )
@@ -100,7 +100,6 @@ target_link_libraries(mdtypes INTERFACE
 target_link_libraries(mdtypes INTERFACE utility)
 
 # TODO: when fileio is an OBJECT target
-#target_link_libraries(mdtypes PUBLIC legacy_api)
 #target_link_libraries(mdtypes PRIVATE common)
 
 # Source files have the following private module dependencies.

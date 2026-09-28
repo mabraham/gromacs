@@ -46,7 +46,15 @@ target_link_libraries(mdrun_objlib PRIVATE
         common
         external_scope_guard
         hardware
-        legacy_api
+        fileio
+        math
+        mdtypes
+        options
+        pbcutil
+        selection
+        topology
+        trajectory
+        utility
         legacy_modules
         utility
         )
@@ -56,11 +64,11 @@ if(GMX_FAHCORE)
     # may break some generators, according to CMake documentation. If
     # so, we can consider adding some dummy file to make it work.
     add_library(fahcore $<TARGET_OBJECTS:mdrun_objlib>)
-    target_link_libraries(fahcore PRIVATE ${GMX_COMMON_LIBRARIES} legacy_api)
+    target_link_libraries(fahcore PRIVATE ${GMX_COMMON_LIBRARIES} fileio math mdtypes options pbcutil selection topology trajectory utility)
 else()
     set(GMX_MAIN_SOURCES gmx.cpp legacymodules.cpp)
     add_library(gmx_objlib OBJECT ${GMX_MAIN_SOURCES})
-    target_link_libraries(gmx_objlib PRIVATE common legacy_api)
+    target_link_libraries(gmx_objlib PRIVATE common analysisdata fileio math mdtypes options pbcutil selection topology trajectory trajectoryanalysis utility)
     # TODO: Remove `legacy_modules` once specific modules are explicitly linked.
     target_link_libraries(gmx_objlib PRIVATE legacy_modules)
     target_link_libraries(gmx_objlib PRIVATE utility commandline)

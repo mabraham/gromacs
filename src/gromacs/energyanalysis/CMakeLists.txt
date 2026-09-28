@@ -52,14 +52,11 @@ target_link_libraries(energyanalysis PRIVATE common)
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 target_link_libraries(energyanalysis PUBLIC
                       fileio
-                      legacy_api
                       utility
                       )
 
 # Module dependencies
 # energyanalysis interfaces convey transitive dependence on these modules.
-target_link_libraries(energyanalysis PUBLIC
-                      )
 # Source files have the following private module dependencies.
 #target_link_libraries(energyanalysis PRIVATE NOTHING)
 # TODO: Explicitly link specific modules.

@@ -64,11 +64,10 @@ target_include_directories(math INTERFACE
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(math PUBLIC
 target_link_libraries(math INTERFACE
-                      legacy_api
+                      utility
                       )
 
 # TODO: when fileio is an OBJECT target
-#target_link_libraries(math PUBLIC legacy_api)
 #target_link_libraries(math PRIVATE common)
 
 # Source files have the following private module dependencies.

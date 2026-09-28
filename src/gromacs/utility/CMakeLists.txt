@@ -90,9 +90,6 @@ set(LIBGROMACS_SOURCES ${LIBGROMACS_SOURCES} ${UTILITY_SOURCES} PARENT_SCOPE)
 target_include_directories(utility INTERFACE
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(utility PUBLIC
-target_link_libraries(utility INTERFACE
-                      legacy_api
-                      )
 if (GMX_LIB_MPI)
     target_link_libraries(utility INTERFACE MPI::MPI_CXX)
 else ()

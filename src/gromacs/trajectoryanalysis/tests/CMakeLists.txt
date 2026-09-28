@@ -60,6 +60,8 @@ gmx_add_gtest_executable(trajectoryanalysis-test
         )
 gmx_register_gtest_test(TrajectoryAnalysisUnitTests trajectoryanalysis-test SLOW_TEST)
 target_link_libraries(trajectoryanalysis-test PRIVATE analysisdata-test-shared)
+target_link_libraries(trajectoryanalysis-test PRIVATE analysisdata options selection trajectoryanalysis)
+
 target_link_libraries(trajectoryanalysis-test PRIVATE common)
 
 add_executable(test_selection ${UNITTEST_TARGET_OPTIONS} test_selection.cpp)
@@ -67,5 +69,7 @@ target_link_libraries(test_selection PRIVATE
                       common
                       libgromacs
                       ${GMX_EXE_LINKER_FLAGS})
+target_link_libraries(test_selection PRIVATE fileio options selection topology trajectoryanalysis)
+
 # TODO: Explicitly link to module dependencies.
 target_link_libraries(test_selection PRIVATE legacy_modules utility)

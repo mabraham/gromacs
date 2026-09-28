@@ -57,11 +57,11 @@ target_include_directories(pbcutil INTERFACE
                            $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(pbcutil PUBLIC
 target_link_libraries(pbcutil INTERFACE
-                      legacy_api
+                      mdtypes
+                      utility
                       )
 
 # TODO: when pbcutil is an OBJECT target
-#target_link_libraries(pbcutil PUBLIC legacy_api)
 #target_link_libraries(pbcutil PRIVATE common)
 
 # Source files have the following private module dependencies.

@@ -70,6 +70,8 @@ target_link_libraries(fmm PRIVATE
     topology
     utility
     )
+target_link_libraries(fmm PRIVATE options)
+
 
 if (BUILD_TESTING)
     add_subdirectory(tests)

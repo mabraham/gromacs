@@ -158,7 +158,6 @@ target_link_libraries(fft PRIVATE
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(fft PUBLIC
 target_link_libraries(fft INTERFACE
-                      legacy_api
                       gpu_utils
                       math
                       timing
@@ -173,7 +172,6 @@ if (GMX_GPU_FFT_VKFFT)
 endif()
 
 # TODO: when fft is an OBJECT target
-#target_link_libraries(fft PUBLIC legacy_api)
 #target_link_libraries(fft PRIVATE common)
 
 # Source files have the following private module dependencies.

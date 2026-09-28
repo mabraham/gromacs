@@ -63,12 +63,8 @@ target_link_libraries(commandline PRIVATE
 #target_include_directories(commandline PUBLIC
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(commandline PUBLIC
-target_link_libraries(commandline INTERFACE
-                      legacy_api
-                      )
 
 # TODO: when commandline is an OBJECT target
-#target_link_libraries(commandline PUBLIC legacy_api)
 #target_link_libraries(commandline PRIVATE common)
 
 # Source files have the following private module dependencies.

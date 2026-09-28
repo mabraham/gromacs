@@ -122,12 +122,10 @@ target_link_libraries(gpu_utils PRIVATE
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(gpu_utils PUBLIC
 target_link_libraries(gpu_utils INTERFACE
-                      legacy_api
                       math
                       )
 
 # TODO: when gpu_utils is an OBJECT target
-#target_link_libraries(gpu_utils PUBLIC legacy_api)
 #target_link_libraries(gpu_utils PRIVATE common)
 
 # Source files have the following private module dependencies.

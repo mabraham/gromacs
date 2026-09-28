@@ -52,12 +52,8 @@ set(LIBGROMACS_SOURCES ${LIBGROMACS_SOURCES} ${TABLE_SOURCES} PARENT_SCOPE)
 #target_include_directories(tables PUBLIC
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(tables PUBLIC
-target_link_libraries(tables INTERFACE
-                      legacy_api
-                      )
 
 # TODO: when tables is an OBJECT target
-#target_link_libraries(tables PUBLIC legacy_api)
 #target_link_libraries(tables PRIVATE common)
 
 # Source files have the following private module dependencies.

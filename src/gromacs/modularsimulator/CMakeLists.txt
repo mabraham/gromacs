@@ -86,9 +86,9 @@ target_link_libraries(modularsimulator PRIVATE common)
 # Source files have the following private module dependencies.
 # TODO: Explicitly link specific modules.
 target_link_libraries(modularsimulator PRIVATE
-                      legacy_api
-                      legacy_modules
+                      fileio
                       gmxlib
+                      legacy_modules
                       math
                       mdtypes
                       pbcutil
@@ -96,6 +96,7 @@ target_link_libraries(modularsimulator PRIVATE
                       timing
                       tng_io
                       topology
+                      trajectory
                       utility
 )
 

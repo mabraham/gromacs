@@ -57,5 +57,11 @@ gmx_add_unit_test(FileIOTests fileio-test
 target_link_libraries(fileio-test PRIVATE
     fileio
     external_scope_guard
-    legacy_api
+    mdtypes
+    options
+    pbcutil
+    selection
+    topology
+    trajectory
+    utility
     math)

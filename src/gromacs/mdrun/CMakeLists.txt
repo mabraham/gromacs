@@ -65,12 +65,10 @@ target_link_libraries(mdrun PRIVATE
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(mdrun PUBLIC
 target_link_libraries(mdrun INTERFACE
-                      legacy_api
                       hardware
                       )
 
 # TODO: when mdrun is an OBJECT target
-#target_link_libraries(mdrun PUBLIC legacy_api)
 #target_link_libraries(mdrun PRIVATE common)
 
 # Source files have the following private module dependencies.

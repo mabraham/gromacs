@@ -41,3 +41,5 @@ gmx_add_unit_test(SelectionUnitTests selection-test
         toputils.cpp
         )
 target_link_libraries(selection-test PRIVATE topology)
+target_link_libraries(selection-test PRIVATE options selection)
+

@@ -33,7 +33,7 @@
 
 gmx_add_unit_test_library(mdrunutility-test-shared
                           threadaffinitytest.cpp)
-target_link_libraries(mdrunutility-test-shared PRIVATE common legacy_api)
+target_link_libraries(mdrunutility-test-shared PRIVATE common fileio math mdtypes options pbcutil topology trajectory utility)
 
 gmx_add_unit_test(MdrunUtilityUnitTests mdrunutility-test
     CPP_SOURCE_FILES

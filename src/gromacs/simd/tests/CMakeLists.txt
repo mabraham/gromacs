@@ -52,3 +52,5 @@ gmx_add_unit_test(SimdUnitTests simd-test
         simd4_vector_operations.cpp
         )
 target_link_libraries(simd-test PRIVATE simd)
+target_link_libraries(simd-test PRIVATE options)
+

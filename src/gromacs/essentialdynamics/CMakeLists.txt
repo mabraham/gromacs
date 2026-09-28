@@ -50,12 +50,8 @@ target_link_libraries(essentialdynamics PRIVATE
 #target_include_directories(essentialdynamics PUBLIC
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(essentialdynamics PUBLIC
-target_link_libraries(essentialdynamics INTERFACE
-                      legacy_api
-                      )
 
 # TODO: when fileio is an OBJECT target
-#target_link_libraries(fileio PUBLIC legacy_api)
 #target_link_libraries(fileio PRIVATE common)
 
 # Source files have the following private module dependencies.

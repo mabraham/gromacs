@@ -52,7 +52,7 @@ target_compile_definitions(options PRIVATE HAVE_CONFIG_H)
 
 # Source files have the following private module dependencies.
 target_link_libraries(options PRIVATE
-                legacy_api
+                fileio
                 legacy_modules
                 utility
                 )
@@ -69,8 +69,9 @@ endif()
 
 # Headers that are installed as part of the legacy API. The module owns its
 # part of the installed include tree and installs it through a target file set.
-target_include_directories(options INTERFACE
-                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
+target_include_directories(options
+    PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    INTERFACE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 
 target_sources(options
     INTERFACE

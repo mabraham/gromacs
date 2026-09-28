@@ -53,12 +53,8 @@ set(LIBGROMACS_SOURCES ${LIBGROMACS_SOURCES} ${ONLINEHELP_SOURCES} PARENT_SCOPE)
 #target_include_directories(onlinehelp PUBLIC
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(onlinehelp PUBLIC
-target_link_libraries(onlinehelp INTERFACE
-                      legacy_api
-                      )
 
 # TODO: when onlinehelp is an OBJECT target
-#target_link_libraries(onlinehelp PUBLIC legacy_api)
 #target_link_libraries(onlinehelp PRIVATE common)
 
 # Source files have the following private module dependencies.

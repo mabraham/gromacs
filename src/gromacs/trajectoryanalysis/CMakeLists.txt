@@ -76,11 +76,13 @@ set(LIBGROMACS_SOURCES ${LIBGROMACS_SOURCES} ${TRAJECTORYANALYSIS_SOURCES} PAREN
 #                           $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>)
 #target_link_libraries(trajectoryanalysis PUBLIC
 target_link_libraries(trajectoryanalysis INTERFACE
-                      legacy_api
+                      options
+                      selection
+                      topology
+                      utility
                       )
 
 # TODO: when trajectoryanalysis is an OBJECT target
-#target_link_libraries(trajectoryanalysis PUBLIC legacy_api)
 #target_link_libraries(trajectoryanalysis PRIVATE common)
 
 # Source files have the following private module dependencies.
