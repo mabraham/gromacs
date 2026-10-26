@@ -99,6 +99,7 @@ if (GMX_HAVE_COLVARS AND GMX_USE_COLVARS STREQUAL "INTERNAL")
         domdec
         legacy_modules
         mdtypes
+        options
         topology
         utility
         )
@@ -111,6 +112,7 @@ else()
         domdec
         legacy_modules
         mdtypes
+        options
         topology
         utility
         )
