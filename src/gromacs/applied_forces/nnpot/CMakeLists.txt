@@ -61,7 +61,6 @@ if (GMX_TORCH)
     target_compile_definitions(nnpot_torch PRIVATE HAVE_CONFIG_H)
     target_link_libraries(nnpot_torch PRIVATE
                           common
-                          legacy_api
                           legacy_modules
                           hardware
                           math
