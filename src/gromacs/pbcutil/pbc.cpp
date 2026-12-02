@@ -70,10 +70,6 @@
 #include "gromacs/utility/vecdump.h"
 #include "gromacs/utility/vectypes.h"
 
-const gmx::EnumerationArray<PbcType, std::string> c_pbcTypeNames = {
-    { "xyz", "no", "xy", "screw", "unset" }
-};
-
 /* Skip 0 so we have more chance of detecting if we forgot to call set_pbc. */
 enum
 {
