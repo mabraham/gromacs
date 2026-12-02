@@ -36,3 +36,25 @@ is ``inline const``. Code that included ``gromacs/libgromacs_export.h``
 or used ``LIBGROMACS_EXPORT`` should no longer do so.
 
 :issue:`3288`
+
+The ``Gromacs::legacy_api`` CMake target is removed
+"""""""""""""""""""""""""""""""""""""""""""""""""""
+
+The installed CMake package no longer provides the imported target
+``Gromacs::legacy_api``. The legacy API headers are still installed when
+|Gromacs| is configured with ``GMX_INSTALL_LEGACY_API=ON``, and are
+available to code that links the imported target ``Gromacs::libgromacs``,
+which is unchanged. Code that linked ``Gromacs::legacy_api`` should link
+``Gromacs::libgromacs`` instead.
+
+:issue:`5718`
+:issue:`3288`
+
+``gromacs/options/timeunitmanager.h`` no longer includes ``gromacs/fileio/oenv.h``
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+The header now only declares ``gmx::TimeUnit``. Code that uses the
+values of ``gmx::TimeUnit`` or other declarations of
+``gromacs/fileio/oenv.h`` should include that header directly.
+
+:issue:`3288`
