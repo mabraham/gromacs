@@ -59,7 +59,6 @@ target_include_directories(options INTERFACE
 
 # Module dependencies of the installed headers.
 target_link_libraries(options INTERFACE
-                      fileio
                       utility)
 
 target_sources(options
